@@ -514,3 +514,11 @@ main .svc-card p { margin: 0; text-align: left; flex: 1; color: var(--navy); }
     .svc-more[open]::details-content { block-size: auto; }
   }
 }
+
+/* 2026-11-23, client request ("everything is left aligned, we want justify"): extend justified text to the intro lines,
+   service cards, facts band and finder text on screens 700 px and wider. Phones stay left-aligned (wide word gaps). */
+@media (min-width: 700px) {
+  main .lede, main .page-head .lede, main .hero-text .lede,
+  main .svc-card p, main .fact-label, main .need-panel p,
+  main .finder > .wrap > p, main .section-head p { text-align: justify; hyphens: auto; -webkit-hyphens: auto; }
+}
