@@ -522,3 +522,17 @@ main .svc-card p { margin: 0; text-align: left; flex: 1; color: var(--navy); }
   main .svc-card p, main .fact-label, main .need-panel p,
   main .finder > .wrap > p, main .section-head p { text-align: justify; hyphens: auto; -webkit-hyphens: auto; }
 }
+
+/* 404 page (2026-11-30): reuses the home hero; the big code sits on the navy panel under the mark */
+.nf .hero-text h1 { max-width: 12ch; }
+.nf-eyebrow { display: flex; align-items: center; gap: 10px; margin: 0 0 20px; font-size: .8125rem; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-2); font-weight: 700; }
+.nf-also { margin: 28px 0 0; color: var(--ink-2); }
+.nf-code { position: absolute; left: 0; right: 0; bottom: 14px; text-align: center; color: var(--ivory); font: 700 clamp(2.25rem, 6vw, 4.5rem)/1 "Space Grotesk", Arial, sans-serif; letter-spacing: .08em; opacity: .9; padding-left: calc(200px * var(--slant) * .5); }
+.nf .hero-panel { flex-direction: column; gap: 18px; height: 270px; padding-bottom: 58px; }
+.nf .hero-panel img { width: min(46%, 260px); }
+@media (min-width: 900px) {
+  .nf { --h: 520px; }
+  .nf .hero-panel { height: auto; padding-bottom: 72px; }
+  .nf .hero-panel img { width: min(46%, 300px); }
+  .nf-code { bottom: 40px; padding-left: calc(var(--h) * var(--slant) * .6); }
+}
