@@ -330,7 +330,7 @@ address { font-style: normal; }
 }
 
 /* 2026-11-15, client request: justified text where it reads as a paragraph */
-@media (min-width: 700px) { main p, main li { text-align: justify; hyphens: auto; -webkit-hyphens: auto; } }
+/* 2026-12-06: justify is now set per block by site.js (class jw, only blocks about 64 characters wide or more); see the end of this file */
 main .btn, main .flag, main .more, main .step-no, main .toc li, main .ledger-list li, main .row-lead { text-align: left; hyphens: manual; }
 main .lede { text-align: left; }
 .hero-text .lede { text-align: left; }
@@ -351,7 +351,6 @@ main .lede, .page-head .lede { hyphens: manual; text-align: left; }
 .photo-band figure { margin: 0 auto; }
 .photo-band img { display: block; width: 100%; height: clamp(220px, 34vw, 420px); object-fit: cover; object-position: 50% 78%; border-bottom: 4px solid var(--navy); }
 .photo-band figcaption { font-size: .8125rem; color: var(--ink-2); padding: 10px 0 0; text-align: left; }
-@media (min-width: 700px) { .site-footer .disclaimer { text-align: justify; hyphens: auto; -webkit-hyphens: auto; } }
 .site-footer a[href^="tel:"] { text-decoration: none; }
 .site-footer a, .site-footer a:hover, .site-footer a:focus-visible { text-decoration: none; }
 
@@ -517,11 +516,6 @@ main .svc-card p { margin: 0; text-align: left; flex: 1; color: var(--navy); }
 
 /* 2026-11-23, client request ("everything is left aligned, we want justify"): extend justified text to the intro lines,
    service cards, facts band and finder text on screens 700 px and wider. Phones stay left-aligned (wide word gaps). */
-@media (min-width: 700px) {
-  main .lede, main .page-head .lede, main .hero-text .lede,
-  main .svc-card p, main .fact-label, main .need-panel p,
-  main .finder > .wrap > p, main .section-head p { text-align: justify; hyphens: auto; -webkit-hyphens: auto; }
-}
 
 /* 404 page (2026-11-30): reuses the home hero; the big code sits on the navy panel under the mark */
 .nf .hero-text h1 { max-width: 12ch; }
@@ -536,3 +530,11 @@ main .svc-card p { margin: 0; text-align: left; flex: 1; color: var(--navy); }
   .nf .hero-panel img { width: min(46%, 300px); }
   .nf-code { bottom: 40px; padding-left: calc(var(--h) * var(--slant) * .6); }
 }
+
+/* 2026-12-06 (Risvi, to-do #3205): justify only blocks about 64 characters wide or more. site.js measures each block
+   and adds .jw; narrow blocks (service cards, facts band, Home intro) stay left-aligned, so no wide word gaps.
+   Without the script everything is left-aligned. */
+:is(main, .site-footer) .jw.jw { text-align: justify; hyphens: auto; -webkit-hyphens: auto; }
+
+/* 2026-12-06 (to-do #3403): bigger tap areas for the phone numbers and email in the Contact details (was 21 px high) */
+.facts dd a { display: inline-block; min-height: 44px; padding-block: 10px; box-sizing: border-box; }

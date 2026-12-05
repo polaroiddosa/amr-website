@@ -180,3 +180,22 @@
     window.open(url, '_blank', 'noopener');
   });
 })();
+
+// 2026-12-06: justify a block only when it is about 64 characters wide or more (width >= 32 times its font size).
+// Intro lines (ledes, about 61 characters) stay left-aligned; body paragraphs (66 and more) are justified.
+// Narrow blocks stay left-aligned so justified text does not open wide gaps between words. Exclusions match style.css.
+(function () {
+  var skip = '.btn, .flag, .more, .step-no, .toc li, .ledger-list li, .row-lead';
+  var els = Array.prototype.filter.call(
+    document.querySelectorAll('main p, main li, main .fact-label, .site-footer .disclaimer'),
+    function (el) { return !el.matches(skip); });
+  function check(el) {
+    var fs = parseFloat(window.getComputedStyle(el).fontSize) || 16;
+    el.classList.toggle('jw', el.getBoundingClientRect().width >= 32 * fs);
+  }
+  els.forEach(check);
+  if ('ResizeObserver' in window) {
+    var ro = new ResizeObserver(function (entries) { entries.forEach(function (en) { check(en.target); }); });
+    els.forEach(function (el) { ro.observe(el); });
+  }
+})();
