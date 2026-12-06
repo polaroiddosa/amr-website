@@ -1,0 +1,22 @@
+/* AMR digital-card pages (connect/<name>/). External file on purpose: the live CSP is style-src 'self', so inline <style> is blocked. */
+@font-face { font-family: "Space Grotesk"; src: url("fonts/SpaceGrotesk.ttf") format("truetype"); font-weight: 300 700; font-display: swap; }
+:root { --navy: #0B1F4B; --ivory: #F4F1EA; --flag: #E0393E; }
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+html { overflow-x: hidden; }
+body { min-height: 100vh; background: var(--navy); color: var(--ivory); font: 400 1rem/1.4 "Space Grotesk", Arial, sans-serif; display: flex; flex-direction: column; position: relative; overflow-x: hidden; }
+.flag { position: absolute; top: 0; right: 0; width: 64px; height: 64px; background: var(--flag); clip-path: polygon(0 0, 100% 0, 100% 100%); }
+.mark { position: absolute; right: -90px; bottom: -40px; width: 340px; opacity: .07; pointer-events: none; }
+main { width: 100%; max-width: 30rem; margin: 0 auto; padding: 40px 24px 32px; flex: 1; position: relative; }
+.brand { display: block; width: 220px; max-width: 70%; height: auto; margin: 0 0 48px; }
+h1 { font-size: 2.25rem; line-height: 1.1; font-weight: 700; margin: 0 0 8px; }
+.role { font-size: 1.125rem; margin: 0 0 8px; opacity: .85; }
+.rule { border: 0; border-top: 3px double rgba(244, 241, 234, .55); margin: 28px 0; }
+.actions { display: grid; gap: 14px; }
+.act { white-space: nowrap; display: flex; align-items: center; justify-content: space-between; min-height: 64px; padding: 0 22px; background: var(--ivory); color: var(--navy); text-decoration: none; font-weight: 700; font-size: 1.125rem; border: 2px solid var(--ivory); }
+.act small { font-weight: 400; font-size: .9375rem; opacity: .75; }
+.act:hover, .act:focus-visible { background: var(--navy); color: var(--ivory); outline: 3px solid var(--ivory); outline-offset: 3px; }
+.act.alt { background: transparent; color: var(--ivory); }
+.act.alt:hover, .act.alt:focus-visible { background: var(--ivory); color: var(--navy); }
+.foot { margin: 36px 0 0; font-size: .875rem; opacity: .75; }
+.foot a { color: inherit; }
