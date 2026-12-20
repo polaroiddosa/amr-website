@@ -565,3 +565,23 @@ main .person-meta { margin: 0 0 14px; font-size: .75rem; letter-spacing: .12em; 
 main .office { border-top: 4px solid var(--navy); padding-top: 14px; text-align: left; hyphens: manual; }
 .office h3 { margin: 0 0 8px; font-size: 1.125rem; }
 .office address { font-style: normal; }
+
+/* 2026-12-20: footer ledger must never push the page sideways (200% text size) */
+.f-ledger > div { grid-template-columns: minmax(0, 1fr); }
+.f-ledger dt, .f-ledger dd { min-width: 0; overflow-wrap: anywhere; }
+@media (min-width: 640px) { .f-ledger > div { grid-template-columns: 170px minmax(0, 1fr); } }
+.facts > div { grid-template-columns: minmax(0, 1fr); }
+.facts dt, .facts dd { min-width: 0; overflow-wrap: anywhere; }
+@media (min-width: 640px) { .facts > div { grid-template-columns: 200px minmax(0, 1fr); } }
+.offices { grid-template-columns: minmax(0, 1fr); }
+.office, .office address, .office h3 { min-width: 0; overflow-wrap: anywhere; }
+@media (min-width: 640px) { .offices { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 960px) { .offices { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 320px) { .flag { white-space: normal; } }
+/* 2026-12-20: narrow-width guards (200% text size on a phone) */
+.link { overflow-wrap: anywhere; }
+.svc-search input { width: 100%; box-sizing: border-box; min-width: 0; }
+.svc-card, .svc-card-link { min-width: 0; overflow-wrap: anywhere; }
+.card-grid { grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 640px) { .card-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 960px) { .card-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
