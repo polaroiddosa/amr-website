@@ -540,3 +540,28 @@ main .svc-card p { margin: 0; text-align: left; flex: 1; color: var(--navy); }
 
 /* 2026-12-06 (to-do #3403): bigger tap areas for the phone numbers and email in the Contact details (was 21 px high) */
 .facts dd a { display: inline-block; min-height: 44px; padding-block: 10px; box-sizing: border-box; }
+
+/* 2026-12-20: team profiles (About) and offices (Contact). Square portraits in ruled rows, as the rest of the site: no round
+   avatars, no shadows. The first paragraph shows; the rest opens under "Read the full profile" (native details, text stays in the HTML). */
+.people { list-style: none; margin: 32px 0 0; padding: 0; border-top: 3px solid var(--navy); }
+.person { display: grid; grid-template-columns: 1fr; gap: 16px; padding: 28px 0; border-bottom: 1px solid var(--rule); }
+.person-photo img { display: block; width: 140px; height: auto; aspect-ratio: 4 / 5; object-fit: cover; background: var(--white); border-bottom: 4px solid var(--navy); }
+.person-text h3 { margin: 0 0 4px; font-size: clamp(1.25rem, 1.1rem + .6vw, 1.5rem); }
+.person-text p { margin: 0 0 12px; max-width: 72ch; }
+main .person-meta { margin: 0 0 14px; font-size: .75rem; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-2); font-weight: 700; text-align: left; hyphens: manual; }
+.person-more summary { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; cursor: pointer; list-style: none; font-size: .875rem; font-weight: 700; color: var(--navy); }
+.person-more summary::-webkit-details-marker { display: none; }
+.person-more summary::after { content: ""; width: 10px; height: 10px; border-right: 3px solid var(--navy); border-bottom: 3px solid var(--navy); transform: rotate(45deg) translateY(-2px); flex: none; }
+.person-more[open] summary::after { transform: rotate(-135deg) translateY(-2px); }
+.person-more .t-close, .person-more[open] .t-open { display: none; }
+.person-more[open] .t-close { display: inline; }
+.person-more summary:hover span { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; }
+.person-more summary:focus-visible { outline: 3px solid var(--navy); outline-offset: 4px; }
+@media (min-width: 700px) { .person { grid-template-columns: 200px minmax(0, 1fr); gap: 32px; padding: 36px 0; } .person-photo img { width: 200px; } }
+
+.offices { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr; gap: 16px; }
+@media (min-width: 640px) { .offices { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 960px) { .offices { grid-template-columns: repeat(3, 1fr); gap: 24px 20px; } }
+main .office { border-top: 4px solid var(--navy); padding-top: 14px; text-align: left; hyphens: manual; }
+.office h3 { margin: 0 0 8px; font-size: 1.125rem; }
+.office address { font-style: normal; }
